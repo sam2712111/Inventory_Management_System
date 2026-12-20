@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:"Poppins", sans-serif;
+
+  background:#001a12;
+
+  color:white;
+
+  overflow-x:hidden;
+}
+
+/* =========================
+GLOBAL CONTAINER
+========================= */
+
+.container{
+  width:100%;
+  max-width:1300px;
+
+  margin:auto;
+
+  padding:0 40px;
+}
+
+/* =========================
+SECTION
+========================= */
+
+section{
+  padding:110px 0;
+}
+
+/* =========================
+HEADINGS
+========================= */
+
+.section-title{
+  font-size:42px;
+  font-weight:700;
+
+  line-height:1.2;
+
+  margin-bottom:18px;
+}
+
+.section-subtitle{
+  font-size:15px;
+
+  color:rgba(255,255,255,0.65);
+
+  line-height:1.8;
+
+  max-width:700px;
+}
+
+/* =========================
+BUTTON
+========================= */
+
+.primary-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
+  padding:14px 30px;
+
+  border-radius:14px;
+
+  text-decoration:none;
+
+  background:linear-gradient(
+    135deg,
+    #2b8a78,
+    #1f6f63
+  );
+
+  color:white;
+
+  font-size:14px;
+  font-weight:600;
+
+  transition:0.3s ease;
+
+  box-shadow:
+  0 12px 30px rgba(0,0,0,0.25);
+}
+
+.primary-btn:hover{
+  transform:translateY(-3px);
+}
+
+/* =========================
+CARD
+========================= */
+
+.glass-card{
+  background:rgba(255,255,255,0.04);
+
+  border:1px solid rgba(255,255,255,0.06);
+
+  backdrop-filter:blur(14px);
+
+  border-radius:24px;
+
+  box-shadow:
+  0 15px 40px rgba(0,0,0,0.2);
+}
+
+/* =========================
+GRID
+========================= */
+
+.grid{
+  display:grid;
+  gap:25px;
+}
+
+/* =========================
+RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+
+  .container{
+    padding:0 20px;
+  }
+
+  .section-title{
+    font-size:32px;
+  }
+
+}

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Management</title>
+
+    <link rel="stylesheet" href="/css/user.css">
+    <link rel="stylesheet" href="/css/notification.css">
+    <link rel="stylesheet" href="/css/profile.css">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+    <div class="sidebar" id="sidebar">
+
+        <div class="sidebar-top">
+            <div class="side-controls">
+                <button class="icon-btn" onclick="toggleSidebar()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <button class="icon-btn" onclick="toggleTheme()">
+                    <i class="fa-solid fa-circle-half-stroke"></i>
+                </button>
+            </div>
+        </div>
+
+        <a href="/admin/dashboard"><i class="fa-solid fa-gauge"></i><span> Overview</span></a>
+
+        <% if(user && user.role==="admin") { %>
+
+            <a href="/admin/users"><i class="fa-solid fa-users"></i><span> Users</span></a>
+            <a href="/admin/students"><i class="fa-solid fa-graduation-cap"></i><span>Students</span></a>
+            <a href="/admin/teachers"><i class="fa-solid fa-chalkboard-user"></i><span>Teachers</span></a>
+
+            <a href="/admin/courses"><i class="fa-solid fa-book"></i><span>Courses</span></a>
+            <a href="/admin/subjects"><i class="fa-solid fa-book-open"></i><span>Subjects</span></a>
+            <a href="/admin/classes"><i class="fa-solid fa-school"></i><span>Classes</span></a>
+
+            <a href="/admin/attendance"><i class="fa-solid fa-calendar-check"></i><span>Attendance</span></a>
+
+            <a href="/admin/exams"><i class="fa-solid fa-file-lines"></i><span>Exams</span></a>
+            <a href="/admin/marks"><i class="fas fa-list-check"></i><span>Marks</span></a>
+            <a href="/admin/results"><i class="fa-solid fa-trophy"></i><span>Results</span></a>
+            <!-- <a href="/admin/finance"><i class="fa-solid fa-coins"></i><span>Finance</span></a> -->
+
+            <a href="/admin/logout"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+
+        <% } %>
+
+    </div>
+
+    <!-- ================= MAIN ================= -->
+    <div class="main">
+
+        <div class="topbar">
+            <div>
+                <h2>Student Management</h2>
+                <p class="sub">Manage all students</p>
+            </div>
+
+            <div class="top-actions">
+
+                <!-- SEARCH -->
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search students...">
+                </div>
+
+                <!-- NOTIFICATION -->
+                <div class="notification-wrapper">
+                    <div class="bell" onclick="toggleNotif(event)">
+                        <i class="fa-regular fa-bell"></i>
+                        <span id="notifCount">0</span>
+                    </div>
+
+                    <div id="notifDropdown" class="dropdown">
+                        <ul id="notifList"></ul>
+                    </div>
+                </div>
+
+                <!-- PROFILE -->
+                <div class="avatar-wrapper" onclick="toggleProfile(event)">
+                    <div class="avatar">
+                        <%= user?.name?.charAt(0) || 'U' %>
+                    </div>
+
+                    <div id="profileDropdown" class="profile-dropdown">
+                        <p><b><%= user?.name %></b></p>
+                        <p><%= user?.email %></p>
+                        <p><%= user?.role %></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TOP BAR -->
+        <div class="top-bar">
+            <a href="/admin/assign-student" class="add-btn">+ Assign Student</a>
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-container">
+
+            <table class="user-table">
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                        <th>Class</th>
+                        <th>Subjects</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% students.forEach(s => { %>
+                        <tr>
+                            <td><%= s.name %></td>
+                            <td><%= s.email %></td>
+
+                            <td>
+                                <%= (s.course && s.course.name) ? s.course.name : (typeof s.course==="string" ? s.course : "-") %>
+                            </td>
+
+                            <td>
+                                <%= (s.classRoom && s.classRoom.name) ? s.classRoom.name : (typeof s.classRoom==="string" ? s.classRoom : "-") %>
+                            </td>
+
+                            <td>
+                                <% if(Array.isArray(s.subjects) && s.subjects.length>0){ %>
+                                    <% s.subjects.forEach(sub => { %>
+                                        <div><%= sub?.name || sub %></div>
+                                    <% }) %>
+                                <% } else { %>
+                                    -
+                                <% } %>
+                            </td>
+
+                            <td>
+                                <a href="/admin/edit-student/<%= s._id %>" class="edit">Edit</a>
+                                <a href="/admin/delete-student/<%= s._id %>" class="delete" onclick="return confirm('Delete student?')">Delete</a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function toggleSidebar(){
+    document.getElementById("sidebar").classList.toggle("collapsed");
+}
+
+function toggleTheme(){
+    document.body.classList.toggle("light");
+}
+
+/* PROFILE */
+function toggleProfile(e){
+    e.stopPropagation();
+    let p = document.getElementById("profileDropdown");
+    if(!p) return;
+    p.style.display = p.style.display === "block" ? "none" : "block";
+}
+
+/* NOTIFICATION */
+function toggleNotif(e){
+    e.stopPropagation();
+    let n = document.getElementById("notifDropdown");
+    if(!n) return;
+
+    let open = n.style.display === "block";
+    n.style.display = open ? "none" : "block";
+
+    if(!open) loadNotifications();
+}
+
+document.addEventListener("click", ()=>{
+    let n = document.getElementById("notifDropdown");
+    let p = document.getElementById("profileDropdown");
+
+    if(n) n.style.display = "none";
+    if(p) p.style.display = "none";
+});
+
+/* SEARCH (SAFE SAME STYLE AS USER PAGE) */
+document.addEventListener("DOMContentLoaded", ()=>{
+
+    const input = document.getElementById("searchInput");
+
+    if(input){
+        input.addEventListener("input", function(){
+            const val = this.value.toLowerCase().trim();
+
+            document.querySelectorAll(".user-table tbody tr").forEach(row=>{
+                row.style.display =
+                    row.innerText.toLowerCase().includes(val)
+                    ? "" : "none";
+            });
+        });
+    }
+
+    loadNotifications();
+    setInterval(loadNotifications, 5000);
+});
+
+/* NOTIFICATIONS */
+async function loadNotifications(){
+    try{
+        const res = await fetch("/api/notifications", {
+            headers: { "x-user-role": "<%= user.role %>" }
+        });
+
+        const data = await res.json();
+
+        const list = document.getElementById("notifList");
+        const count = document.getElementById("notifCount");
+
+        if(!list || !count) return;
+
+        list.innerHTML = "";
+
+        let unread = 0;
+
+        (data.data || []).forEach(n=>{
+            if(!n.isRead) unread++;
+
+            const li = document.createElement("li");
+            li.innerHTML = `<b>${n.title}</b><br>${n.message}`;
+
+            li.onclick = async ()=>{
+                await fetch(`/api/notifications/${n._id}`, {method:"PATCH"});
+                loadNotifications();
+            };
+
+            list.appendChild(li);
+        });
+
+        count.innerText = unread;
+
+    }catch(err){
+        console.log(err);
+    }
+}
+
+</script>
+
+<script src="/js/global.js"></script>
+
+</body>
+</html>

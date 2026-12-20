@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Attendance</title>
+    <link rel="stylesheet" href="/css/attendance.css">
+    <link rel="stylesheet" href="/css/notification.css">
+    <link rel="stylesheet" href="/css/profile.css">
+
+     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR (UNCHANGED) -->
+    <div class="sidebar" id="sidebar">
+
+        <div class="sidebar-top">
+            <div class="side-controls">
+
+                <button class="icon-btn" onclick="toggleSidebar()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <button class="icon-btn" onclick="toggleTheme()">
+                    <i class="fa-solid fa-circle-half-stroke"></i>
+                </button>
+
+            </div>
+        </div>
+
+        <a href="/admin/dashboard"><i class="fa-solid fa-gauge"></i><span> Overview</span></a>
+
+        <% if(user && user.role==="admin") { %>
+
+            <a href="/admin/users"><i class="fa-solid fa-users"></i><span> Users</span></a>
+            <a href="/admin/add-user"><i class="fa-solid fa-user-plus"></i><span> Add User</span></a>
+
+            <a href="/admin/students"><i class="fa-solid fa-graduation-cap"></i><span> Students</span></a>
+            <a href="/admin/teachers"><i class="fa-solid fa-chalkboard-user"></i><span> Teachers</span></a>
+
+            <a href="/admin/courses"><i class="fa-solid fa-book"></i><span> Courses</span></a>
+            <a href="/admin/subjects"><i class="fa-solid fa-book-open"></i><span> Subjects</span></a>
+            <a href="/admin/classes"><i class="fa-solid fa-school"></i><span> Classes</span></a>
+
+            <a href="/admin/attendance"><i class="fa-solid fa-calendar-check"></i><span> Attendance</span></a>
+
+            <a href="/admin/exams"><i class="fa-solid fa-file-lines"></i><span> Exams</span></a>
+            <a href="/admin/marks"><i class="fa-solid fa-list-check"></i><span> Marks</span></a>
+            <a href="/admin/results"><i class="fa-solid fa-trophy"></i><span> Results</span></a>
+
+            <a href="/admin/logout"><i class="fa-solid fa-right-from-bracket"></i><span> Logout</span></a>
+
+        <% } %>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- TOPBAR (UNCHANGED UI) -->
+      <div class="topbar">
+
+    <div>
+        <h2>Attendance</h2>
+        <p class="sub">Mark and manage daily attendance</p>
+    </div>
+
+    <div class="top-actions">
+
+        <!-- SEARCH (same UI as Add User system) -->
+        <div class="search-box">
+            <input type="text" placeholder="Search student...">
+        </div>
+
+        <!-- NOTIFICATION (same UI structure) -->
+        <div class="notification-wrapper">
+
+            <div class="bell" onclick="toggleNotif(event)">
+                <i class="fa-regular fa-bell"></i>
+                <span id="notifCount">0</span>
+            </div>
+
+            <div id="notifDropdown" class="dropdown">
+                <ul id="notifList"></ul>
+            </div>
+
+        </div>
+
+        <!-- PROFILE (same UI structure) -->
+        <div class="avatar-wrapper">
+
+            <div class="avatar" onclick="toggleProfile(event)">
+                <%= user?.name?.charAt(0) || 'U' %>
+            </div>
+
+            <div id="profileDropdown" class="profile-dropdown">
+                <p><b><%= user?.name %></b></p>
+                <p><%= user?.email %></p>
+                <p><%= user?.role %></p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+        <!-- FILTER -->
+        <div class="card filter-card">
+
+            <form id="loadStudents" class="form-row">
+
+                <div class="input-group">
+                    <label>Class</label>
+                    <select name="classId" id="classId" required>
+                        <% classes.forEach(cls=> { %>
+                            <option value="<%= cls._id %>"><%= cls.name %></option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Date</label>
+                    <input type="date" id="date" required />
+                </div>
+
+                <div class="input-group">
+                    <label>&nbsp;</label>
+                    <button type="submit" class="btn primary">Load</button>
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- ACTION BAR -->
+        <div class="action-bar">
+            <button class="btn success" onclick="markAll('present')">Mark All Present</button>
+            <button class="btn danger" onclick="markAll('absent')">Mark All Absent</button>
+        </div>
+
+        <!-- TABLE + RIGHT PANEL -->
+        <div class="layout">
+
+            <!-- TABLE -->
+            <div class="card table-card">
+
+                <form id="attendanceForm">
+
+                    <table class="attendance-table">
+                        <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="studentTable"></tbody>
+                    </table>
+
+                    <div class="submit-area">
+                        <button type="submit" class="btn primary big">
+                            Save Attendance
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- RIGHT PANEL -->
+            <div class="right-panel">
+
+                <!-- CALENDAR -->
+                <div class="calendar">
+
+                    <div class="calendar-header">
+                        <button onclick="changeMonth(-1)" class="icon-btn">◀</button>
+                        <h3 id="calTitle"></h3>
+                        <button onclick="changeMonth(1)" class="icon-btn">▶</button>
+                    </div>
+
+                    <div class="calendar-grid" id="calendarGrid"></div>
+
+                </div>
+
+                <!-- STATS -->
+                <div class="stat yellow">
+                    <span>Total Students</span>
+                    <span>0</span>
+                </div>
+
+                <div class="stat green">
+                    <span>Present Today</span>
+                    <span>0</span>
+                </div>
+
+                <div class="stat red">
+                    <span>Absent Today</span>
+                    <span>0</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+let students = [];
+let existingAttendance = [];
+
+let currentDate = new Date();
+let selectedDate = null;
+
+/* ================= LOAD ================= */
+document.getElementById("loadStudents").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const classId = document.getElementById("classId").value;
+    const date = document.getElementById("date").value;
+
+    const studentRes = await fetch(`/api/students?classId=${classId}`);
+    students = await studentRes.json();
+
+    const attRes = await fetch(`/api/attendance/${classId}/${date}`);
+    existingAttendance = await attRes.json();
+
+    const table = document.getElementById("studentTable");
+    table.innerHTML = "";
+
+    students.forEach(s => {
+
+        const found = existingAttendance.find(a => a.student._id === s._id);
+        const status = found ? found.status : "present";
+
+        table.innerHTML += `
+        <tr>
+            <td>${s.name}</td>
+            <td>${s.email}</td>
+            <td>
+                <select name="status_${s._id}" class="status-select">
+                    <option value="present" ${status === "present" ? "selected" : ""}>Present</option>
+                    <option value="absent" ${status === "absent" ? "selected" : ""}>Absent</option>
+                </select>
+            </td>
+        </tr>`;
+    });
+
+    updateStats();
+});
+
+/* ================= STATS ================= */
+function updateStats() {
+    let total = students.length;
+    let present = 0;
+    let absent = 0;
+
+    students.forEach(s => {
+        const el = document.querySelector(`[name="status_${s._id}"]`);
+        if (!el) return;
+
+        if (el.value === "present") present++;
+        if (el.value === "absent") absent++;
+    });
+
+    document.querySelector(".yellow span:last-child").innerText = total;
+    document.querySelector(".green span:last-child").innerText = present;
+    document.querySelector(".red span:last-child").innerText = absent;
+}
+
+/* ================= LIVE CHANGE ================= */
+document.addEventListener("change", (e) => {
+    if (e.target.classList.contains("status-select")) {
+        updateStats();
+    }
+});
+
+/* ================= SAVE ================= */
+document.getElementById("attendanceForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const classId = document.getElementById("classId").value;
+    const date = document.getElementById("date").value;
+
+    const payload = students.map(s => ({
+        student: s._id,
+        classRoom: classId,
+        date,
+        status: document.querySelector(`[name="status_${s._id}"]`).value
+    }));
+
+    await fetch("/api/attendance", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+    });
+
+    window.location.href = `/admin/attendance/report?date=${date}`;
+});
+
+/* ================= MARK ALL ================= */
+function markAll(status) {
+    students.forEach(s => {
+        const el = document.querySelector(`[name="status_${s._id}"]`);
+        if (el) el.value = status;
+    });
+
+    updateStats();
+}
+
+/* ================= SIDEBAR ================= */
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("collapsed");
+}
+
+/* ================= CALENDAR ================= */
+function renderCalendar(date) {
+    const grid = document.getElementById("calendarGrid");
+    const title = document.getElementById("calTitle");
+
+    if (!grid || !title) return;
+
+    grid.innerHTML = "";
+
+    const year = date.getFullYear();
+    const month = date.getMonth();
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const days = new Date(year, month + 1, 0).getDate();
+
+    const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+    title.innerText = `${months[month]} ${year}`;
+
+    for (let i = 0; i < firstDay; i++) {
+        grid.innerHTML += `<div></div>`;
+    }
+
+    for (let d = 1; d <= days; d++) {
+
+        const active =
+            selectedDate &&
+            selectedDate.getFullYear() === year &&
+            selectedDate.getMonth() === month &&
+            selectedDate.getDate() === d;
+
+        grid.innerHTML += `
+            <div class="${active ? "active" : ""}"
+                 onclick="selectDate(${year},${month},${d})">
+                ${d}
+            </div>
+        `;
+    }
+}
+
+function changeMonth(step) {
+    currentDate.setMonth(currentDate.getMonth() + step);
+    renderCalendar(currentDate);
+}
+
+function selectDate(y, m, d) {
+    selectedDate = new Date(y, m, d);
+
+    document.getElementById("date").value =
+        selectedDate.toISOString().split("T")[0];
+
+    renderCalendar(currentDate);
+}
+
+/* INPUT SYNC */
+document.getElementById("date").addEventListener("change", (e) => {
+    if (!e.target.value) return;
+
+    const d = new Date(e.target.value);
+
+    selectedDate = d;
+    currentDate = new Date(d.getFullYear(), d.getMonth(), 1);
+
+    renderCalendar(currentDate);
+});
+
+/* INIT */
+renderCalendar(currentDate);
+
+
+async function loadNotifications() {
+    try {
+        const res = await fetch("/api/notifications", {
+            headers: { "x-user-role": "<%= user.role %>" }
+        });
+
+        const data = await res.json();
+
+        const list = document.getElementById("notifList");
+        const count = document.getElementById("notifCount");
+
+        if (!list || !count) return;
+
+        list.innerHTML = "";
+
+        let unread = 0;
+
+        (data.data || []).forEach(n => {
+
+            if (!n.isRead) unread++;
+
+            const li = document.createElement("li");
+            li.innerHTML = `<b>${n.title}</b><br>${n.message}`;
+
+            li.onclick = async () => {
+                await fetch(`/api/notifications/${n._id}`, {
+                    method: "PATCH"
+                });
+
+                loadNotifications();
+            };
+
+            list.appendChild(li);
+        });
+
+        count.innerText = unread;
+
+    } catch (err) {
+        console.log("Notification error:", err);
+    }
+}
+
+/* TOGGLE FIX */
+function toggleNotif(e) {
+    e.stopPropagation();
+
+    const box = document.getElementById("notifDropdown");
+
+    if (!box) return;
+
+    const isOpen = box.style.display === "block";
+
+    box.style.display = isOpen ? "none" : "block";
+
+    if (!isOpen) loadNotifications();
+}
+
+/* CLOSE OUTSIDE CLICK */
+document.addEventListener("click", () => {
+    const box = document.getElementById("notifDropdown");
+    if (box) box.style.display = "none";
+});
+
+/* AUTO LOAD */
+document.addEventListener("DOMContentLoaded", () => {
+    loadNotifications();
+    setInterval(loadNotifications, 5000);
+});
+</script>
+
+<script src="/js/global.js"></script>
+
+</body>
+</html>

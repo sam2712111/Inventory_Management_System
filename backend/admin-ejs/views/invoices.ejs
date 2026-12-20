@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Invoices</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>IMS System</h2>
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/finance/dashboard">Finance Dashboard</a>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <h2>Invoices</h2>
+        <p>All payment receipts</p>
+    </div>
+
+    <div class="table-box">
+
+        <table>
+            <tr>
+                <th>Student</th>
+                <th>Amount</th>
+                <th>Payment Mode</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+
+            <% invoices.forEach(inv => { %>
+                <tr>
+                    <td><%= inv.student?.name %></td>
+                    <td><%= inv.amountPaid %></td>
+                    <td><%= inv.paymentMode %></td>
+                    <td><%= new Date(inv.createdAt).toLocaleDateString() %></td>
+                    <td>
+                        <a href="/api/finance/invoice/<%= inv._id %>">View</a>
+                    </td>
+                </tr>
+            <% }) %>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

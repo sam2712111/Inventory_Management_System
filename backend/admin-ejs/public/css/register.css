@@ -1,0 +1,127 @@
+/* =========================
+   BODY
+========================= */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #001a12;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* =========================
+   BOX
+========================= */
+.auth-box {
+    width: 850px;
+    height: 480px;
+    display: flex;
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* =========================
+   FORM
+========================= */
+.form-container {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-container h2 {
+    color: #2b8a78;
+    margin-bottom: 20px;
+}
+
+/* INPUT */
+.form-container input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: none;
+    background: #f1f1f1;
+    outline: none;
+}
+
+/* =========================
+   BUTTON
+========================= */
+.btn {
+    background: #2b8a78;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #1f6f63;
+}
+
+/* =========================
+   PANEL
+========================= */
+.panel {
+    flex: 1;
+    background: linear-gradient(135deg, #2b8a78, #1f6f63);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    text-align: center;
+}
+
+.panel h2 {
+    margin-bottom: 15px;
+}
+
+.panel p {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* GHOST BUTTON */
+.ghost {
+    background: transparent;
+    border: 1px solid white;
+    padding: 10px 25px;
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+}
+
+.ghost:hover {
+    background: rgba(255,255,255,0.1);
+}.sidebar a.active {
+    background: rgba(255,255,255,0.18);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.sidebar a.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 4px;
+    border-radius: 0 6px 6px 0;
+    background: #ffffff;
+}

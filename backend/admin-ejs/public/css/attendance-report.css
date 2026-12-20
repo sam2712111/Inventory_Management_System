@@ -1,0 +1,528 @@
+/* ================= THEME ================= */
+:root {
+    --bg: #001a12;
+    --card: #00392e;
+    --text: #ffffff;
+    --muted: #94a3b8;
+    --primary: #2b8a78;
+    --border: rgba(255,255,255,0.08);
+
+    --sidebar-width: 240px;
+    --sidebar-collapsed: 70px;
+}
+
+/* ================= BASE ================= */
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.app {
+    display: flex;
+}
+
+/* ================= SIDEBAR (UNCHANGED SAFE) ================= */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--primary);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: 0.25s;
+    z-index: 1000;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+}
+
+.sidebar a:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+.sidebar a i {
+    min-width: 20px;
+    text-align: center;
+}
+
+.sidebar.collapsed {
+    width: var(--sidebar-collapsed);
+}
+
+.sidebar.collapsed a span {
+    display: none;
+}
+
+/* ================= MAIN ================= */
+.main {
+    margin-left: calc(var(--sidebar-width) + 20px);
+    padding: 20px;
+    width: 100%;
+}
+
+/* ================= TOPBAR ================= */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.top-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* ================= SEARCH ================= */
+.search-box input {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: var(--card);
+    color: var(--text);
+}
+
+/* ================= CARDS ================= */
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+}
+
+/* ================= STATS GRID ================= */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-card i {
+    font-size: 22px;
+    opacity: 0.8;
+}
+
+.stat-card h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.stat-card p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* COLORS */
+.stat-card.present { border-left: 4px solid #22c55e; }
+.stat-card.absent { border-left: 4px solid #ef4444; }
+.stat-card.rate { border-left: 4px solid #38bdf8; }
+
+/* ================= TABLE ================= */
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.table-header h3 {
+    text-align: left;
+}
+
+.attendance-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.attendance-table th {
+    text-align: left;
+    padding: 12px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+}
+
+.attendance-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* ================= NOTIFICATION FIX ================= */
+.notification-wrapper {
+    position: relative;
+}
+
+.bell {
+    position: relative;
+    cursor: pointer;
+}
+
+.bell span {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: red;
+    color: white;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+
+.dropdown {
+    position: absolute;
+    right: 0;
+    top: 40px;
+    width: 260px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: none;
+    z-index: 9999;
+}
+
+.dropdown ul {
+    list-style: none;
+    padding: 10px;
+    margin: 0;
+}
+
+.dropdown ul li {
+    padding: 8px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+/* ================= PROFILE FIX ================= */
+.avatar-wrapper {
+    position: relative;
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #1f7a6a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.profile-dropdown {
+    position: absolute;
+    right: 0;
+    top: 40px;
+    background: var(--card);
+    padding: 10px;
+    border-radius: 10px;
+    display: none;
+    min-width: 160px;
+    border: 1px solid var(--border);
+}
+
+:root {
+    --bg: #001a12;
+    --card: #00392e;
+    --text: #ffffff;
+    --muted: #94a3b8;
+    --primary: #2b8a78;
+    --border: rgba(255,255,255,0.08);
+
+    --sidebar-width: 240px;
+    --sidebar-collapsed: 70px;
+}
+
+/* ================= BASE ================= */
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.app {
+    display: flex;
+}
+
+/* ================= MAIN ================= */
+.main {
+    margin-left: calc(var(--sidebar-width) + 20px);
+    padding: 20px;
+    width: 100%;
+}
+
+/* ================= TOPBAR ================= */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.top-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* ================= SEARCH ================= */
+.search-box {
+    background: var(--card);
+    padding: 8px 12px;
+    border-radius: 10px;
+}
+
+.search-box input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+}
+
+/* ================= CARDS ================= */
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+}
+
+/* ================= FILTER CARD FIX ================= */
+.filter-card {
+    margin-bottom: 14px;
+}
+
+.form-row {
+    display: flex;
+    gap: 12px;
+    align-items: end;
+    flex-wrap: wrap;
+}
+
+.form-row input[type="date"],
+.form-row select {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    min-width: 180px;
+}
+
+/* LOAD BUTTON FIX */
+.btn.primary {
+    background: linear-gradient(135deg, var(--primary), #22c55e);
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.btn.primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.1);
+}
+
+/* ================= ACTION BUTTONS ================= */
+.btn {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn.success {
+    background: #16a34a;
+    color: white;
+}
+
+.btn.danger {
+    background: #dc2626;
+    color: white;
+}
+
+/* ================= TABLE ================= */
+.attendance-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.attendance-table th {
+    text-align: left;
+    padding: 12px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+}
+
+.attendance-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* DELETE BUTTON FIX */
+.attendance-table .btn.danger {
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+/* ================= STATS ================= */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.stat-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ================= NOTIFICATION FIX (RESTORED PROPERLY) ================= */
+.notification-wrapper {
+    position: relative;
+}
+
+.bell {
+    cursor: pointer;
+    position: relative;
+    font-size: 18px;
+}
+
+.bell span {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: red;
+    color: white;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+
+.dropdown {
+    position: absolute;
+    top: 42px;
+    right: 0;
+    width: 260px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: none;
+    z-index: 9999;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.dropdown ul {
+    list-style: none;
+    margin: 0;
+    padding: 10px;
+}
+
+.dropdown ul li {
+    padding: 8px;
+    font-size: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* ================= PROFILE FIX ================= */
+.avatar-wrapper {
+    position: relative;
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #1f7a6a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.profile-dropdown {
+    position: absolute;
+    top: 42px;
+    right: 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 10px;
+    border-radius: 10px;
+    display: none;
+    min-width: 160px;
+    z-index: 9999;
+}
+
+/* ================= SEARCH ================= */
+.search-box {
+    background: #00392e;
+    padding: 8px 12px;
+    border-radius: 10px;
+}
+
+.search-box input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+}
+
+/* ================= FILTER ================= */
+.filter-form {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.date-input {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: #00392e;
+    color: white;
+}.sidebar a.active {
+    background: rgba(255,255,255,0.18);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.sidebar a.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 4px;
+    border-radius: 0 6px 6px 0;
+    background: #ffffff;
+}

@@ -1,0 +1,48 @@
+/* ASSIGN PAGE IMPROVEMENTS */
+
+.form-box form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* full width elements */
+.form-box select[multiple] {
+    grid-column: span 2;
+    height: 120px;
+}
+
+/* submit button full width */
+.form-box button {
+    grid-column: span 2;
+    padding: 10px;
+    font-weight: 600;
+}
+
+/* better select styling */
+.form-box select {
+    background: #fff;
+    cursor: pointer;
+}
+
+/* label spacing (optional if you add labels later) */
+.form-box label {
+    font-size: 14px;
+    color: #374151;
+    margin-bottom: 4px;
+}.sidebar a.active {
+    background: rgba(255,255,255,0.18);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.sidebar a.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 4px;
+    border-radius: 0 6px 6px 0;
+    background: #ffffff;
+}

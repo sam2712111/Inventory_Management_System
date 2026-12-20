@@ -1,0 +1,121 @@
+.notification-wrapper {
+    position: relative;
+}
+
+/* ================= BELL ================= */
+.bell {
+    position: relative;
+    cursor: pointer;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ================= BADGE ================= */
+#notifCount {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+
+    background: #ef4444;
+    color: #fff;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    min-width: 16px;
+    height: 16px;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ================= DROPDOWN (FACEBOOK STYLE) ================= */
+.dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 48px;
+
+    width: 340px;
+    max-height: 420px;
+
+    background: var(--card);
+
+    border-radius: 12px;
+
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+
+    z-index: 9999;
+    overflow: hidden;
+}
+
+/* ACTIVE */
+.dropdown.show {
+    display: block;
+}
+
+/* LIST */
+.dropdown ul {
+    margin: 0;
+    padding: 0;
+    max-height: 420px;
+    overflow-y: auto;
+}
+
+/* ITEM */
+.dropdown li {
+    list-style: none;
+
+    padding: 12px 14px;
+
+    border-bottom: 1px solid var(--border);
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    color: var(--text);
+}
+
+/* TITLE */
+.dropdown li b {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* MESSAGE */
+.dropdown li {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* HOVER */
+.dropdown li:hover {
+    background: rgba(255,255,255,0.06);
+}
+
+/* LIGHT MODE */
+body.light .dropdown li:hover {
+    background: rgba(0,0,0,0.05);
+}
+/* ================= LIGHT MODE SUPPORT (SAFE) ================= */
+body.light .dropdown {
+    background: #ffffff;
+}
+
+body.light .dropdown li b {
+    color: #111827;
+}
+
+body.light .dropdown li {
+    color: #374151;
+}

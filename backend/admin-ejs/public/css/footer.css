@@ -1,0 +1,83 @@
+.app-footer {
+    margin-top: 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 14px 18px;
+
+    background: var(--card);
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* LEFT */
+.footer-left .brand {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.footer-left .tagline {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* CENTER LINKS */
+.footer-center {
+    display: flex;
+    gap: 14px;
+}
+
+.footer-center a {
+    text-decoration: none;
+    color: var(--muted);
+    transition: 0.2s;
+}
+
+.footer-center a:hover {
+    color: var(--primary);
+}
+
+/* RIGHT */
+.footer-right {
+    text-align: right;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    justify-content: flex-end;
+    margin-top: 4px;
+}
+
+/* GREEN STATUS DOT */
+.dot {
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #22c55e;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .app-footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .footer-right {
+        text-align: center;
+    }
+
+    .footer-center {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}

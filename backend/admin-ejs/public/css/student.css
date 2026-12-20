@@ -1,0 +1,342 @@
+:root {
+   --bg: #001a12;
+    --card: #00392e;
+    --text: #ffffff;
+    --muted: #94a3b8;
+    --primary: #2b8a78;
+    --border: rgba(255,255,255,0.08);
+
+    --sidebar-width: 240px;
+    --sidebar-collapsed: 70px;
+    --gap: 20px;
+}
+
+/* LIGHT MODE */
+body.light {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --primary: #1f7a6a;
+    --border: rgba(0,0,0,0.08);
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* ================= APP ================= */
+.app {
+    display: flex;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+
+    background: var(--primary);
+    padding: 14px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    transition: 0.25s ease;
+    overflow: hidden;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 12px;
+    border-radius: 10px;
+
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+
+    transition: 0.2s ease;
+    position: relative;
+}
+
+.sidebar a:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+.sidebar a::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 0;
+    height: 1px;
+    background: rgba(255,255,255,0.08);
+}
+
+/* collapsed */
+.sidebar.collapsed {
+    width: 70px;
+}
+
+.sidebar.collapsed a span {
+    display: none;
+}
+
+.sidebar.collapsed a {
+    justify-content: center;
+}
+
+.sidebar.collapsed a::after {
+    display: none;
+}
+
+/* ================= MAIN ================= */
+.main {
+    margin-left: calc(var(--sidebar-width) + var(--gap));
+    padding: 20px;
+    width: 100%;
+    transition: 0.25s ease;
+}
+
+.sidebar.collapsed ~ .main {
+    margin-left: calc(var(--sidebar-collapsed) + var(--gap));
+}
+
+/* ================= TOPBAR ================= */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.top-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* ================= SEARCH ================= */
+.search-box {
+    display: flex;
+    align-items: center;
+    background: var(--card);
+    padding: 6px 10px;
+    border-radius: 8px;
+    gap: 6px;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 13px;
+    width: 180px;
+}
+
+/* ================= ADD BUTTON ================= */
+.add-btn {
+    background: linear-gradient(135deg, var(--primary), #22c55e);
+    color: white;
+
+    padding: 9px 14px;
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+
+    transition: 0.2s ease;
+}
+
+.add-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.1);
+}
+
+/* ================= TABLE ================= */
+.table-container {
+    background: var(--card);
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.user-table th {
+    text-align: left;
+    padding: 10px;
+    color: var(--muted);
+}
+
+.user-table td {
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* ================= ROLE ================= */
+.role {
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.role.admin { background: #ef4444; color: white; }
+.role.teacher { background: #3b82f6; color: white; }
+.role.student { background: #22c55e; color: white; }
+
+/* ================= DROPDOWNS ================= */
+/* .notification-wrapper,
+.avatar-wrapper {
+    position: relative;
+}
+
+.dropdown,
+.profile-dropdown {
+    position: absolute;
+    top: 45px;
+    right: 0;
+
+    width: 280px;
+    background: var(--card);
+
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+
+    z-index: 99999;
+    display: none;
+} */
+
+/* ================= ACTION BUTTONS (EDIT / DELETE) ================= */
+
+.edit,
+.delete {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 6px 10px;
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+
+    transition: 0.2s ease;
+    border: 1px solid transparent;
+}
+
+/* EDIT BUTTON */
+.edit {
+    background: rgba(253, 162, 72, 0.12);
+    color: #ff8400;
+    border-color: rgba(253, 114, 0, 0.25);
+}
+
+.edit:hover {
+    background: rgba(56, 189, 248, 0.2);
+    transform: translateY(-1px);
+}
+
+/* DELETE BUTTON */
+.delete {
+    background: rgba(239, 68, 68, 0.12);
+    color: #ef4444;
+    border-color: rgba(239, 68, 68, 0.25);
+}
+
+.delete:hover {
+    background: rgba(239, 68, 68, 0.2);
+    transform: translateY(-1px);
+}
+
+/* ================= LIGHT MODE FIX ================= */
+
+body.light .edit {
+    background: rgba(56, 189, 248, 0.10);
+    color: #0284c7;
+    border-color: rgba(2, 132, 199, 0.25);
+}
+
+body.light .edit:hover {
+    background: rgba(2, 132, 199, 0.15);
+}
+
+body.light .delete {
+    background: rgba(239, 68, 68, 0.10);
+    color: #dc2626;
+    border-color: rgba(220, 38, 38, 0.25);
+}
+
+body.light .delete:hover {
+    background: rgba(220, 38, 38, 0.15);
+}
+
+/* ================= ICON SUPPORT (IF YOU ADD ICONS LATER) ================= */
+
+.edit i,
+.delete i {
+    font-size: 12px;
+}
+
+/* ================= SIDEBAR TOP ================= */
+.sidebar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+button.icon-btn {
+       background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+    .main {
+        margin-left: var(--sidebar-collapsed);
+    }
+}.sidebar a.active {
+    background: rgba(255,255,255,0.18);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.sidebar a.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 4px;
+    border-radius: 0 6px 6px 0;
+    background: #ffffff;
+}

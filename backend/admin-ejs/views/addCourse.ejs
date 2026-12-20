@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Course</title>
+</head>
+<body>
+<%
+function isActive(paths) {
+    return paths.some(path => req.path.startsWith(path));
+}
+%>
+<h2>Add Course</h2>
+<div class="sidebar">
+        <h2>Scholar Node Dashboard</h2>
+
+        <a href="/admin/dashboard"> Overview</a>
+
+        <% if(user && user.role==="admin") { %>
+
+            <a href="/admin/users">Manage Users</a>
+            <a href="/admin/add-user">Add User</a>
+            <a href="/admin/students">Students</a>
+            <a href="/admin/teachers">Teachers</a>
+
+            <a href="/admin/courses">Courses</a>
+            <a href="/admin/subjects">Subjects</a>
+            <a href="/admin/classes">Classes</a>
+
+            <a href="/admin/attendance">Attendance</a>
+              <a href="/admin/attendance/report">Attendance Report</a>
+
+            <!-- 🔥 EXAM MODULE -->
+            <a href="/admin/exams">Exams</a>
+            <a href="/admin/marks">Marks Entry</a>
+            <a href="/admin/results">Results</a>
+
+        <% } %>
+
+        <% if(user && user.role==="teacher") { %>
+            <a href="/teacher/dashboard">Teacher Dashboard</a>
+            <a href="/teacher/classes">My Classes</a>
+            <a href="/teacher/attendance">Mark Attendance</a>
+            <a href="/teacher/marks">Enter Marks</a>
+            <a href="/teacher/assignments">Assignments</a>
+        <% } %>
+
+        <div class="logout">
+            <a href="/admin/logout">Logout</a>
+        </div>
+    </div>
+
+<form action="/admin/courses" method="POST">
+    
+    <label>Course Name</label>
+    <input type="text" name="name" required />
+
+    <br><br>
+
+    <label>Description</label>
+    <input type="text" name="description" />
+
+    <br><br>
+
+    <button type="submit">Create Course</button>
+
+</form>
+
+</body>
+</html>

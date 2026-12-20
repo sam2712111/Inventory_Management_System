@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Exams</title>
+    <link rel="stylesheet" href="/css/exam.css">
+    <link rel="stylesheet" href="/css/notification.css">
+    <link rel="stylesheet" href="/css/profile.css">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+   <div class="sidebar" id="sidebar">
+
+            <div class="sidebar-top">
+
+                <div class="side-controls">
+
+                    <button class="icon-btn" onclick="toggleSidebar()">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <button class="icon-btn" onclick="toggleTheme()">
+                        <i class="fa-solid fa-circle-half-stroke"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <a href="/admin/dashboard">
+                <i class="fa-solid fa-gauge"></i>
+                <span> Overview</span>
+            </a>
+
+            <% if(user && user.role==="admin" ) { %>
+
+                <a href="/admin/users">
+                    <i class="fa-solid fa-users"></i>
+                    <span> Users</span>
+                </a>
+
+                <a href="/admin/students">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span> Students</span>
+                </a>
+
+                <a href="/admin/teachers">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    <span> Teachers</span>
+                </a>
+
+                <a href="/admin/courses">
+                    <i class="fa-solid fa-book"></i>
+                    <span> Courses</span>
+                </a>
+
+                <a href="/admin/subjects">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span> Subjects</span>
+                </a>
+
+                <a href="/admin/classes">
+                    <i class="fa-solid fa-school"></i>
+                    <span> Classes</span>
+                </a>
+
+                <a href="/admin/attendance">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span> Attendance</span>
+                </a>
+
+                <a href="/admin/exams">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span> Exams</span>
+                </a>
+
+                <a href="/admin/marks">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span> Marks</span>
+                </a>
+
+                <a href="/admin/results">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span> Results</span>
+                </a>
+
+                <!-- <a href="/admin/finance">
+                    <i class="fa-solid fa-coins"></i>
+                    <span> Finance</span>
+                </a> -->
+
+                <a href="/admin/logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span> Logout</span>
+                </a>
+
+                <% } %>
+
+        </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+            <!-- ================= TOPBAR ================= -->
+            <div class="topbar">
+
+               <div>
+                    <h2> Exam Management</h2>
+                    <p class="sub">Manage all Exam Related Quaries</p>
+                </div>
+                <div class="top-actions">
+
+
+                    <!-- SEARCH -->
+                    <div class="search-box">
+
+                        <input type="text" id="searchInput" placeholder="Search teachers...">
+
+                    </div>
+
+                    <!-- NOTIFICATION -->
+                    <div class="notification-wrapper">
+
+                        <div class="bell" onclick="toggleNotif(event)">
+                            <i class="fa-regular fa-bell"></i>
+                            <span id="notifCount">0</span>
+                        </div>
+
+                        <div id="notifDropdown" class="dropdown">
+                            <ul id="notifList"></ul>
+                        </div>
+
+                    </div>
+
+                    <!-- PROFILE -->
+                    <div class="avatar-wrapper" onclick="toggleProfile(event)">
+
+                        <div class="avatar">
+                            <%= user?.name?.charAt(0) || 'U' %>
+                        </div>
+
+                        <div id="profileDropdown" class="profile-dropdown">
+                            <p><b>
+                                    <%= user?.name %>
+                                </b></p>
+                            <p>
+                                <%= user?.email %>
+                            </p>
+                            <p>
+                                <%= user?.role %>
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        <!-- FORM CARD -->
+        <div class="card exam-card">
+
+            <h3 id="formTitle">Create Exam</h3>
+
+            <form id="examForm" class="exam-form">
+
+                <input type="hidden" id="examId">
+
+                <!-- COURSE -->
+                <div class="form-group">
+                    <label>Course</label>
+                    <select id="course" onchange="filterData()" required>
+                        <option value="">Select Course</option>
+                        <% courses.forEach(c => { %>
+                            <option value="<%= c._id %>"><%= c.name %></option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <!-- CLASS -->
+                <div class="form-group">
+                    <label>Class</label>
+                    <select id="classRoom" required>
+                        <option value="">Select Class</option>
+                    </select>
+                </div>
+
+                <!-- SUBJECT -->
+                <div class="form-group full">
+                    <label>Subjects</label>
+                    <select id="subjects" multiple required></select>
+                </div>
+
+                <!-- NAME -->
+                <div class="form-group">
+                    <label>Exam Name</label>
+                    <input type="text" id="name" required>
+                </div>
+
+                <!-- TYPE -->
+                <div class="form-group">
+                    <label>Type</label>
+                    <select id="type">
+                        <option value="midterm">Midterm</option>
+                        <option value="final">Final</option>
+                        <option value="practical">Practical</option>
+                        <option value="assignment">Assignment</option>
+                    </select>
+                </div>
+
+                <!-- BUTTONS -->
+                <div class="form-group full btn-row">
+                    <button type="submit" class="btn primary">Save Exam</button>
+                    <button type="reset" class="btn ghost">Reset</button>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- TABLE -->
+        <div class="card table-card">
+
+            <h3>All Exams</h3>
+
+            <table class="exam-table">
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Course</th>
+                        <th>Class</th>
+                        <th>Subjects</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% exams.forEach(e => { %>
+                    <tr>
+                        <td><%= e.name %></td>
+                        <td><%= e.course?.name || "N/A" %></td>
+                        <td><%= e.classRoom?.name || "N/A" %></td>
+
+                        <td>
+                            <% (e.subjects || []).forEach(s => { %>
+                                <span class="tag"><%= s.name %></span>
+                            <% }) %>
+                        </td>
+
+                        <td class="actions">
+                            <a class="edit" onclick="editExam('<%= e._id %>')">
+                                 Edit
+                            </a>
+
+                            <a class="delete" onclick="deleteExam('<%= e._id %>')">
+                                 Delete
+                            </a>
+                        </td>
+                    </tr>
+                    <% }) %>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+const allClasses = <%- JSON.stringify(classes || []) %>;
+const allExams = <%- JSON.stringify(exams || []) %>;
+
+function getId(v){ return v?._id || v; }
+
+/* KEEP YOUR LOGIC EXACT (ONLY FIX SAFE RENDER) */
+async function filterData() {
+
+    const courseId = document.getElementById("course").value;
+
+    const classSelect = document.getElementById("classRoom");
+    const subjectSelect = document.getElementById("subjects");
+
+    classSelect.innerHTML = '<option value="">Select Class</option>';
+    subjectSelect.innerHTML = '';
+
+    if (!courseId) return;
+
+    const [classRes, subjectRes] = await Promise.all([
+        fetch("/api/classes").then(r => r.json()),
+        fetch("/api/subjects").then(r => r.json())
+    ]);
+
+    classRes
+        .filter(c => String(getId(c.course)) === String(courseId))
+        .forEach(c => {
+            classSelect.innerHTML += `<option value="${c._id}">${c.name}</option>`;
+        });
+
+    subjectRes
+        .filter(s => String(getId(s.course)) === String(courseId))
+        .forEach(s => {
+            subjectSelect.innerHTML += `<option value="${s._id}">${s.name}</option>`;
+        });
+}
+
+/* EDIT */
+function editExam(id) {
+    const e = allExams.find(x => x._id === id);
+    if (!e) return;
+
+    document.getElementById("formTitle").innerText = "Edit Exam";
+
+    document.getElementById("examId").value = e._id;
+    document.getElementById("name").value = e.name;
+    document.getElementById("type").value = e.type;
+    document.getElementById("course").value = getId(e.course);
+
+    filterData();
+
+    setTimeout(async () => {
+        document.getElementById("classRoom").value = getId(e.classRoom);
+
+        const subjectRes = await fetch("/api/subjects").then(r => r.json());
+        const subjectSelect = document.getElementById("subjects");
+
+        subjectSelect.innerHTML = '';
+
+        subjectRes
+            .filter(s => String(getId(s.course)) === String(getId(e.course)))
+            .forEach(s => {
+                const selected = e.subjects.some(sub => String(sub) === String(s._id));
+
+                subjectSelect.innerHTML += `
+                    <option value="${s._id}" ${selected ? "selected" : ""}>
+                        ${s.name}
+                    </option>
+                `;
+            });
+
+    }, 200);
+}
+
+/* DELETE */
+async function deleteExam(id){
+    if(!confirm("Delete exam?")) return;
+    await fetch(`/api/exams/${id}`, { method:"DELETE" });
+    location.reload();
+}
+</script>
+
+ <script>
+
+        /* ================= SIDEBAR ================= */
+
+        function toggleSidebar() {
+            document.getElementById("sidebar").classList.toggle("collapsed");
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle("light");
+        }
+
+        /* ================= PROFILE ================= */
+
+        function toggleProfile(e) {
+
+            e.stopPropagation();
+
+            const p = document.getElementById("profileDropdown");
+
+            if (!p) return;
+
+            p.style.display =
+                p.style.display === "block"
+                    ? "none"
+                    : "block";
+        }
+
+        /* ================= NOTIFICATION ================= */
+
+        function toggleNotif(e) {
+
+            e.stopPropagation();
+
+            const n = document.getElementById("notifDropdown");
+
+            if (!n) return;
+
+            const open = n.style.display === "block";
+
+            n.style.display = open ? "none" : "block";
+
+            if (!open) {
+                loadNotifications();
+            }
+        }
+
+        /* ================= CLOSE DROPDOWN ================= */
+
+        document.addEventListener("click", () => {
+
+            const n = document.getElementById("notifDropdown");
+            const p = document.getElementById("profileDropdown");
+
+            if (n) n.style.display = "none";
+            if (p) p.style.display = "none";
+        });
+
+        /* ================= SEARCH ================= */
+
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const input = document.getElementById("searchInput");
+
+            if (input) {
+
+                input.addEventListener("input", function () {
+
+                    const val = this.value
+                        .toLowerCase()
+                        .trim();
+
+                    document
+                        .querySelectorAll(".user-table tbody tr")
+                        .forEach(row => {
+
+                            row.style.display =
+                                row.innerText
+                                    .toLowerCase()
+                                    .includes(val)
+                                    ? ""
+                                    : "none";
+                        });
+                });
+            }
+
+            loadNotifications();
+
+            setInterval(loadNotifications, 5000);
+        });
+
+
+
+
+        /* ================= NOTIFICATIONS ================= */
+
+        async function loadNotifications() {
+
+            try {
+
+                const res = await fetch("/api/notifications", {
+                    headers: {
+                        "x-user-role": "<%= user.role %>"
+                    }
+                });
+
+                const data = await res.json();
+
+                const list = document.getElementById("notifList");
+                const count = document.getElementById("notifCount");
+
+                if (!list || !count) return;
+
+                list.innerHTML = "";
+
+                let unread = 0;
+
+                (data.data || []).forEach(n => {
+
+                    if (!n.isRead) unread++;
+
+                    const li = document.createElement("li");
+
+                    li.innerHTML = `
+                <b>${n.title}</b><br>
+                ${n.message}
+            `;
+
+                    li.onclick = async () => {
+
+                        await fetch(`/api/notifications/${n._id}`, {
+                            method: "PATCH"
+                        });
+
+                        loadNotifications();
+                    };
+
+                    list.appendChild(li);
+                });
+
+                count.innerText = unread;
+
+            } catch (err) {
+
+                console.log(err);
+            }
+        }
+
+    </script>
+
+<script src="/js/global.js"></script>
+
+</body>
+</html>

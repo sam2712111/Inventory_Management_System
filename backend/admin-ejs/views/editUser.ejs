@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Edit User</title>
+
+    <link rel="stylesheet" href="/css/edit-user.css">
+    <link rel="stylesheet" href="/css/notification.css">
+    <link rel="stylesheet" href="/css/profile.css">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+    <div class="sidebar" id="sidebar">
+
+        <div class="sidebar-top">
+            <div class="side-controls">
+
+                <button class="icon-btn" onclick="toggleSidebar()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <button class="icon-btn" onclick="toggleTheme()">
+                    <i class="fa-solid fa-circle-half-stroke"></i>
+                </button>
+
+            </div>
+        </div>
+
+        <a href="/admin/dashboard">
+            <i class="fa-solid fa-gauge"></i>
+            <span>Overview</span>
+        </a>
+
+        <% if(user && user.role==="admin") { %>
+
+            <a href="/admin/users">
+                <i class="fa-solid fa-users"></i>
+                <span> Users</span>
+            </a>
+
+            <a href="/admin/add-user">
+                <i class="fa-solid fa-user-plus"></i>
+                <span> Add User</span>
+            </a>
+
+            <a href="/admin/students">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span> Students</span>
+            </a>
+
+            <a href="/admin/teachers">
+                <i class="fa-solid fa-chalkboard-user"></i>
+                <span> Teachers</span>
+            </a>
+
+            <a href="/admin/courses">
+                <i class="fa-solid fa-book"></i>
+                <span> Courses</span>
+            </a>
+
+            <a href="/admin/subjects">
+                <i class="fa-solid fa-book-open"></i>
+                <span> Subjects</span>
+            </a>
+
+            <a href="/admin/classes">
+                <i class="fa-solid fa-school"></i>
+                <span> Classes</span>
+            </a>
+
+            <a href="/admin/attendance">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span> Attendance</span>
+            </a>
+
+            <a href="/admin/exams">
+                <i class="fa-solid fa-file-lines"></i>
+                <span> Exams</span>
+            </a>
+
+            <a href="/admin/marks">
+                <i class="fa-solid fa-list-check"></i>
+                <span> Marks</span>
+            </a>
+
+            <a href="/admin/results">
+                <i class="fa-solid fa-trophy"></i>
+                <span> Results</span>
+            </a>
+
+            <a href="/admin/logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span> Logout</span>
+            </a>
+
+        <% } %>
+
+    </div>
+
+    <!-- ================= MAIN ================= -->
+    <div class="main">
+
+        <!-- ================= TOPBAR ================= -->
+        <div class="topbar">
+
+            <div>
+                <h2>Edit User</h2>
+                <p class="sub">Update existing user account</p>
+            </div>
+
+            <div class="top-actions">
+
+                <!-- NOTIFICATION -->
+                <div class="notification-wrapper">
+
+                    <div class="bell" onclick="toggleNotif(event)">
+                        <i class="fa-regular fa-bell"></i>
+                        <span id="notifCount">0</span>
+                    </div>
+
+                    <div id="notifDropdown" class="dropdown">
+                        <ul id="notifList"></ul>
+                    </div>
+
+                </div>
+
+                <!-- PROFILE -->
+                <div class="avatar-wrapper">
+
+                    <div class="avatar" onclick="toggleProfile(event)">
+                        <%= user?.name?.charAt(0) || 'U' %>
+                    </div>
+
+                    <div id="profileDropdown" class="profile-dropdown">
+                        <p><b><%= user?.name %></b></p>
+                        <p><%= user?.email %></p>
+                        <p><%= user?.role %></p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================= FORM ================= -->
+        <div class="table-container">
+
+            <h2>Edit User</h2>
+            <p class="desc">Update user information</p>
+
+            <form action="/admin/update-user/<%= user._id %>" method="POST">
+
+                <div class="form-group">
+                    <label>Name</label>
+                    <input
+                        type="text"
+                        name="name"
+                        value="<%= user.name %>"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input
+                        type="email"
+                        name="email"
+                        value="<%= user.email %>"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Role</label>
+
+                    <select name="role">
+
+                        <option value="student"
+                            <%= user.role === 'student' ? 'selected' : '' %>>
+                            Student
+                        </option>
+
+                        <option value="teacher"
+                            <%= user.role === 'teacher' ? 'selected' : '' %>>
+                            Teacher
+                        </option>
+
+                        <option value="admin"
+                            <%= user.role === 'admin' ? 'selected' : '' %>>
+                            Admin
+                        </option>
+
+                    </select>
+                </div>
+
+                <button type="submit" class="update-btn">
+                    Update User
+                </button>
+
+            </form>
+
+            <div class="back-area">
+                <a href="/admin/users">
+                    ← Back to Users
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= FULL JS ================= -->
+<script>
+
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("collapsed");
+}
+
+function toggleTheme() {
+    document.body.classList.toggle("light");
+}
+
+/* ================= NOTIFICATION ================= */
+
+async function loadNotifications() {
+
+    try {
+
+        const res = await fetch("/api/notifications", {
+            headers: {
+                "x-user-role": "<%= user.role %>"
+            }
+        });
+
+        const data = await res.json();
+
+        const list = document.getElementById("notifList");
+        const count = document.getElementById("notifCount");
+
+        if (!list || !count) return;
+
+        list.innerHTML = "";
+
+        let unread = 0;
+
+        (data.data || []).forEach(n => {
+
+            if (!n.isRead) unread++;
+
+            const li = document.createElement("li");
+
+            li.innerHTML = `
+                <b>${n.title}</b><br>
+                ${n.message}
+            `;
+
+            li.onclick = async () => {
+
+                await fetch(`/api/notifications/${n._id}`, {
+                    method: "PATCH"
+                });
+
+                loadNotifications();
+            };
+
+            list.appendChild(li);
+        });
+
+        count.innerText = unread;
+
+    } catch (err) {
+        console.log("Notification error:", err);
+    }
+
+}
+
+/* ================= TOGGLE ================= */
+
+function toggleNotif(e) {
+
+    e.stopPropagation();
+
+    const box = document.getElementById("notifDropdown");
+
+    const isOpen = box.style.display === "block";
+
+    box.style.display = isOpen ? "none" : "block";
+
+    if (!isOpen) {
+        loadNotifications();
+    }
+}
+
+function toggleProfile(e) {
+
+    e.stopPropagation();
+
+    const p = document.getElementById("profileDropdown");
+
+    if (!p) return;
+
+    p.style.display =
+        p.style.display === "block"
+        ? "none"
+        : "block";
+}
+
+/* ================= CLOSE DROPDOWN ================= */
+
+document.addEventListener("click", () => {
+
+    const p = document.getElementById("profileDropdown");
+
+    if (p) {
+        p.style.display = "none";
+    }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    loadNotifications();
+
+    setInterval(loadNotifications, 5000);
+});
+
+</script>
+
+<script src="/js/global.js"></script>
+
+</body>
+</html>

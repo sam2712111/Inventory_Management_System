@@ -1,0 +1,33 @@
+.brands-section{
+    padding:40px 0;
+    background:#02120d;
+    overflow:hidden;
+    border-top:1px solid rgba(255,255,255,0.05);
+    border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.brands-track{
+    display:flex;
+    gap:80px;
+    width:max-content;
+    animation:scroll 25s linear infinite;
+}
+
+.brands-track h3{
+    color:rgba(255,255,255,0.6);
+    font-size:26px;
+    font-weight:700;
+    letter-spacing:2px;
+}
+
+@keyframes scroll{
+
+    from{
+        transform:translateX(0);
+    }
+
+    to{
+        transform:translateX(-50%);
+    }
+
+}

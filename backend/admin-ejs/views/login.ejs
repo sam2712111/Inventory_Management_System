@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>IMS Login</title>
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="auth-box">
+
+        <!-- LEFT: LOGIN -->
+        <div class="form-container">
+
+            <!-- LOGO ADDED HERE -->
+            <div class="auth-logo">
+              <img src="/images/logo-scolar.png" alt="IMS Logo">
+            </div>
+
+            <h2>Sign in to IMS</h2>
+
+            <% if (typeof error !== 'undefined') { %>
+                <p class="error"><%= error %></p>
+            <% } %>
+
+            <form action="/admin/login" method="POST">
+
+                <input type="email" name="email" placeholder="Email" required />
+
+                <input type="password" name="password" id="password" placeholder="Password" required />
+
+                <!-- SHOW PASSWORD -->
+                <label class="show-pass">
+                    <input type="checkbox" id="togglePass"> Show Password
+                </label>
+
+                <div class="forgot">
+                    <a href="/admin/forgot-password">Forgot your password?</a>
+                </div>
+
+                <button type="submit" class="btn">SIGN IN</button>
+
+            </form>
+
+        </div>
+
+        <!-- RIGHT: WELCOME PANEL -->
+        <div class="panel right-panel">
+            <h2>Welcome Back!</h2>
+            <p>Enter your personal details and start your journey with us</p>
+
+            <a href="/admin/register">
+                <button class="ghost">SIGN UP</button>
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    document.getElementById("togglePass").addEventListener("change", function () {
+        const pass = document.getElementById("password");
+        pass.type = this.checked ? "text" : "password";
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Finance Dashboard</title>
+
+    <link rel="stylesheet" href="/css/finance.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="finance-container">
+
+    <div class="finance-header">
+        <h1>Finance Dashboard</h1>
+        <p>Institution Financial Overview</p>
+    </div>
+
+    <div class="finance-cards">
+
+        <div class="card">
+            <h3>Total Revenue</h3>
+            <p>₹ <%= finance.totalRevenue || 0 %></p>
+        </div>
+
+        <div class="card">
+            <h3>Pending Dues</h3>
+            <p>₹ <%= finance.pendingDues || 0 %></p>
+        </div>
+
+        <div class="card">
+            <h3>Total Transactions</h3>
+            <p><%= finance.totalTransactions || 0 %></p>
+        </div>
+
+        <div class="card">
+            <h3>Students in System</h3>
+            <p><%= finance.totalStudents || 0 %></p>
+        </div>
+
+    </div>
+
+    <div class="finance-section">
+        <h2>Class Wise Income</h2>
+
+        <% if(finance.classIncome) { %>
+            <% Object.keys(finance.classIncome).forEach(function(key){ %>
+                <div class="row">
+                    <span><%= key %></span>
+                    <span>₹ <%= finance.classIncome[key] %></span>
+                </div>
+            <% }) %>
+        <% } %>
+    </div>
+
+    <div class="finance-section">
+        <h2>Defaulters</h2>
+
+        <% if(finance.defaulters && finance.defaulters.length) { %>
+            <% finance.defaulters.forEach(d => { %>
+                <div class="row">
+                    <span><%= d.student?.name || "Student" %></span>
+                    <span>₹ <%= d.dueAmount %></span>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <p>No defaulters</p>
+        <% } %>
+
+    </div>
+
+</div>
+
+<script>
+const ctx = document.createElement("canvas");
+document.querySelector(".finance-container").appendChild(ctx);
+
+new Chart(ctx, {
+    type: "bar",
+    data: {
+        labels: (finance.monthlyIncome || []).map(m => m.month),
+        datasets: [{
+            label: "Monthly Income",
+            data: (finance.monthlyIncome || []).map(m => m.amount)
+        }]
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,385 @@
+/* assign-student.css */
+
+:root{
+    --bg:#001a12;
+    --card:#00392e;
+    --text:#ffffff;
+    --muted:#94a3b8;
+    --primary:#2b8a78;
+    --border:rgba(255,255,255,0.08);
+
+    --sidebar-width:240px;
+    --sidebar-collapsed:70px;
+}
+
+/* ================= BASE ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:"Segoe UI",sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+body.light{
+    --bg:#f4f6f9;
+    --card:#ffffff;
+    --text:#0f172a;
+    --muted:#64748b;
+    --primary:#1f7a6a;
+    --border:rgba(0,0,0,0.08);
+}
+
+/* ================= APP ================= */
+
+.app{
+    display:flex;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:var(--sidebar-width);
+    height:100vh;
+
+    background:var(--primary);
+
+    padding:14px;
+
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+
+    overflow:hidden;
+    transition:0.25s ease;
+
+    z-index:1000;
+}
+
+.sidebar-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:12px;
+}
+
+.side-controls{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.sidebar a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:10px 12px;
+    border-radius:10px;
+
+    text-decoration:none;
+    color:#fff;
+    font-size:13px;
+
+    position:relative;
+    transition:0.2s ease;
+}
+
+.sidebar a:hover{
+    background:rgba(255,255,255,0.15);
+}
+
+.sidebar a::after{
+    content:"";
+    position:absolute;
+    left:12px;
+    right:12px;
+    bottom:0;
+    height:1px;
+    background:rgba(255,255,255,0.08);
+}
+
+/* COLLAPSED */
+
+.sidebar.collapsed{
+    width:var(--sidebar-collapsed);
+}
+
+.sidebar.collapsed a{
+    justify-content:center;
+}
+
+.sidebar.collapsed a span{
+    display:none;
+}
+
+.sidebar.collapsed a::after{
+    display:none;
+}
+
+/* ================= MAIN ================= */
+
+.main{
+    width:100%;
+    margin-left:calc(var(--sidebar-width) + 20px);
+    padding:20px;
+    transition:0.25s ease;
+}
+
+.sidebar.collapsed ~ .main{
+    margin-left:calc(var(--sidebar-collapsed) + 20px);
+}
+
+/* ================= TOPBAR ================= */
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.sub{
+    color:var(--muted);
+    margin-top:4px;
+    font-size:13px;
+}
+
+.top-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+/* ================= SEARCH ================= */
+
+.search-box{
+    background:var(--card);
+    border:1px solid var(--border);
+
+    padding:8px 12px;
+    border-radius:10px;
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.search-box input{
+    background:transparent;
+    border:none;
+    outline:none;
+
+    color:var(--text);
+    width:220px;
+    font-size:13px;
+}
+
+/* ================= BUTTON ================= */
+
+.add-btn{
+    background:linear-gradient(135deg,var(--primary),#22c55e);
+
+    color:#fff;
+    text-decoration:none;
+
+    padding:10px 16px;
+    border-radius:10px;
+
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+
+    font-size:13px;
+    font-weight:600;
+
+    transition:0.2s ease;
+}
+
+.add-btn:hover{
+    transform:translateY(-1px);
+}
+
+/* ================= FORM ================= */
+
+.form-container{
+    width:100%;
+    margin-top:20px;
+    width: 100%;
+    background: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.form-box{
+    width:100%;
+    background:var(--card);
+
+    border-radius:16px;
+    padding:25px;
+
+    border:1px solid var(--border);
+}
+
+/* ================= FORM GROUP ================= */
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+    margin-bottom:18px;
+}
+
+.form-group label{
+    margin-bottom:8px;
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* ================= INPUT ================= */
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    width:100%;
+
+    background:var(--card);
+    color:var(--text);
+
+    border:1px solid var(--border);
+    border-radius:10px;
+
+    padding:12px 14px;
+
+    outline:none;
+    font-size:14px;
+
+    transition:0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+    border-color:var(--primary);
+}
+
+/* ================= SELECT DROPDOWN ================= */
+
+.form-group select option{
+    background:var(--card);
+    color:var(--text);
+    padding:10px;
+}
+
+/* HOVER / ACTIVE OPTION */
+
+.form-group select option:hover,
+.form-group select option:checked{
+    background:var(--primary);
+    color:#fff;
+}
+
+/* MULTI SELECT */
+
+.multi-select{
+    height:180px;
+}
+
+/* ================= SMALL TEXT ================= */
+
+.helper-text{
+    margin-top:8px;
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* ================= SUBMIT ================= */
+
+.submit-btn{
+    width:100%;
+
+    border:none;
+    outline:none;
+
+    padding:13px;
+
+    border-radius:12px;
+
+    background:linear-gradient(135deg,var(--primary),#22c55e);
+
+    color:#fff;
+    font-size:14px;
+    font-weight:600;
+
+    cursor:pointer;
+    transition:0.2s ease;
+}
+
+.submit-btn:hover{
+    transform:translateY(-1px);
+}
+
+/* ================= ICON BUTTON ================= */
+
+.icon-btn{
+      background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+    .main{
+        margin-left:90px;
+    }
+
+    .search-box input{
+        width:140px;
+    }
+
+    .topbar{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+    .top-actions{
+        width:100%;
+        justify-content:space-between;
+    }
+}
+
+.form-box small {
+    display: block;
+    margin: 10px;
+    color: var(--muted);
+    font-size: 12px;
+}.sidebar a.active {
+    background: rgba(255,255,255,0.18);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.sidebar a.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 4px;
+    border-radius: 0 6px 6px 0;
+    background: #ffffff;
+}

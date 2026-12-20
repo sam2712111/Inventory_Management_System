@@ -1,0 +1,457 @@
+:root {
+    --bg: #001a12;
+    --card: #00392e;
+    --text: #ffffff;
+    --muted: #94a3b8;
+    --primary: #2b8a78;
+    --border: rgba(255,255,255,0.08);
+
+    --sidebar-width: 240px;
+    --sidebar-collapsed: 70px;
+    --gap: 20px;
+}
+
+/* LIGHT MODE */
+
+body.light {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --primary: #1f7a6a;
+    --border: rgba(0,0,0,0.08);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:"Segoe UI", sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+.app{
+    display:flex;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:var(--sidebar-width);
+    height:100vh;
+
+    background:var(--primary);
+
+    padding:14px;
+
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+
+    overflow:hidden;
+    transition:0.25s ease;
+}
+
+.sidebar a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:10px 12px;
+
+    border-radius:10px;
+
+    text-decoration:none;
+    color:white;
+    font-size:13px;
+
+    transition:0.2s ease;
+    position:relative;
+}
+
+.sidebar a:hover{
+    background:rgba(255,255,255,0.15);
+}
+
+.sidebar a::after{
+    content:"";
+    position:absolute;
+    left:12px;
+    right:12px;
+    bottom:0;
+    height:1px;
+    background:rgba(255,255,255,0.08);
+}
+
+.sidebar.collapsed{
+    width:70px;
+}
+
+.sidebar.collapsed a span{
+    display:none;
+}
+
+.sidebar.collapsed a{
+    justify-content:center;
+}
+
+.sidebar.collapsed a::after{
+    display:none;
+}
+
+.sidebar-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:12px;
+}
+
+.side-controls{
+    display:flex;
+    gap:10px;
+}
+.sidebar a.active {
+    background: rgba(255,255,255,0.18);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.sidebar a.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 4px;
+    border-radius: 0 6px 6px 0;
+    background: #ffffff;
+}
+.icon-btn{
+      background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* ================= MAIN ================= */
+
+.main{
+    margin-left:calc(var(--sidebar-width) + var(--gap));
+    padding:20px;
+    width:100%;
+    transition:0.25s ease;
+}
+
+.sidebar.collapsed ~ .main{
+    margin-left:calc(var(--sidebar-collapsed) + var(--gap));
+}
+
+/* ================= TOPBAR ================= */
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.sub{
+    color:var(--muted);
+    font-size:14px;
+    margin-top:4px;
+}
+
+.top-actions{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+/* ================= SEARCH ================= */
+
+.search-box{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:10px 14px;
+    width:240px;
+}
+
+.search-box input{
+    width:100%;
+    border:none;
+    outline:none;
+    background:transparent;
+    color:var(--text);
+    font-size:13px;
+}
+
+/* ================= FORM ================= */
+
+.form-container{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:24px;
+    margin-bottom:20px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+    gap:18px;
+    margin-bottom:20px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.form-group label{
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:8px;
+}
+
+.form-group input,
+.form-group select{
+    background:transparent;
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:12px;
+    color:var(--text);
+    outline:none;
+}
+
+.form-group input:focus,
+.form-group select:focus{
+    border-color:var(--primary);
+}
+
+.form-group select option{
+    background:var(--card);
+    color:var(--text);
+}
+
+.form-group select option:hover{
+    background:var(--primary);
+}
+
+/* ================= BUTTON ================= */
+
+.add-btn {
+    background: linear-gradient(135deg, var(--primary), #22c55e);
+    color: white;
+
+    padding: 9px 14px;
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    text-decoration: none;
+box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+border:none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    transition: 0.2s ease;
+}
+
+.add-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.1);
+}
+
+/* ================= TABLE ================= */
+
+.table-container{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    overflow:hidden;
+}
+
+.user-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.user-table th{
+    text-align:left;
+    padding:16px;
+    font-size:13px;
+    color:var(--muted);
+    border-bottom:1px solid var(--border);
+}
+
+.user-table td{
+    padding:16px;
+    font-size:14px;
+    border-bottom:1px solid var(--border);
+}
+
+.user-table tr:hover{
+    background:rgba(255,255,255,0.03);
+}
+
+/* ================= ACTION BUTTONS ================= */
+
+.actions{
+    display:flex;
+    gap:10px;
+}
+
+.delete{
+    text-decoration:none;
+    padding:7px 14px;
+    border-radius:8px;
+    font-size:12px;
+    font-weight:600;
+    transition:0.2s ease;
+
+    background:rgba(239,68,68,0.15);
+    color:#ef4444;
+}
+
+.delete:hover{
+    transform:translateY(-1px);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1024px){
+
+    .main{
+        margin-left:90px;
+    }
+
+    .topbar{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:16px;
+    }
+
+    .top-actions{
+        width:100%;
+        justify-content:space-between;
+    }
+
+    .search-box{
+        width:100%;
+    }
+}
+
+/* ================= ACTION BUTTONS ================= */
+
+.action-buttons{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.edit,
+.delete {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 6px 10px;
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+
+    transition: 0.2s ease;
+    border: 1px solid transparent;
+}
+
+/* EDIT BUTTON */
+.edit {
+    background: rgba(253, 162, 72, 0.12);
+    color: #ff8400;
+    border-color: rgba(253, 114, 0, 0.25);
+}
+
+.edit:hover {
+    background: rgba(56, 189, 248, 0.2);
+    transform: translateY(-1px);
+}
+
+/* DELETE BUTTON */
+.delete {
+    background: rgba(239, 68, 68, 0.12);
+    color: #ef4444;
+    border-color: rgba(239, 68, 68, 0.25);
+}
+
+.delete:hover {
+    background: rgba(239, 68, 68, 0.2);
+    transform: translateY(-1px);
+}
+
+/* ================= LIGHT MODE FIX ================= */
+
+body.light .edit {
+    background: rgba(56, 189, 248, 0.10);
+    color: #0284c7;
+    border-color: rgba(2, 132, 199, 0.25);
+}
+
+body.light .edit:hover {
+    background: rgba(2, 132, 199, 0.15);
+}
+
+body.light .delete {
+    background: rgba(239, 68, 68, 0.10);
+    color: #dc2626;
+    border-color: rgba(220, 38, 38, 0.25);
+}
+
+body.light .delete:hover {
+    background: rgba(220, 38, 38, 0.15);
+}
+
+/* ================= ICON SUPPORT (IF YOU ADD ICONS LATER) ================= */
+
+.edit i,
+.delete i {
+    font-size: 12px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1024px){
+
+    .main{
+        margin-left:90px;
+    }
+
+    .topbar{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:16px;
+    }
+
+    .top-actions{
+        width:100%;
+        justify-content:space-between;
+    }
+
+    .search-box{
+        width:100%;
+    }
+}

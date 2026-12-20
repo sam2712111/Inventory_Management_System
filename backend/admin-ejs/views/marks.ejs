@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Marks Entry</title>
+
+    <link rel="stylesheet" href="/css/marks.css">
+    <link rel="stylesheet" href="/css/notification.css">
+    <link rel="stylesheet" href="/css/profile.css">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR (UNCHANGED STYLE PATTERN) ================= -->
+   <div class="sidebar" id="sidebar">
+
+        <div class="sidebar-top">
+
+            <div class="side-controls">
+
+                <button class="icon-btn" onclick="toggleSidebar()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <button class="icon-btn" onclick="toggleTheme()">
+                    <i class="fa-solid fa-circle-half-stroke"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+        <a href="/admin/dashboard">
+            <i class="fa-solid fa-gauge"></i>
+            <span> Overview</span>
+        </a>
+
+        <% if(user && user.role==="admin") { %>
+
+            <a href="/admin/users">
+                <i class="fa-solid fa-users"></i>
+                <span> Users</span>
+            </a>
+
+            <a href="/admin/students">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span> Students</span>
+            </a>
+
+            <a href="/admin/teachers">
+                <i class="fa-solid fa-chalkboard-user"></i>
+                <span> Teachers</span>
+            </a>
+
+            <a href="/admin/courses">
+                <i class="fa-solid fa-book"></i>
+                <span> Courses</span>
+            </a>
+
+            <a href="/admin/subjects">
+                <i class="fa-solid fa-book-open"></i>
+                <span> Subjects</span>
+            </a>
+
+            <a href="/admin/classes">
+                <i class="fa-solid fa-school"></i>
+                <span> Classes</span>
+            </a>
+
+            <a href="/admin/attendance">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span> Attendance</span>
+            </a>
+
+            <a href="/admin/exams">
+                <i class="fa-solid fa-file-lines"></i>
+                <span> Exams</span>
+            </a>
+
+            <a href="/admin/marks">
+                <i class="fa-solid fa-list-check"></i>
+                <span> Marks</span>
+            </a>
+
+            <a href="/admin/results">
+                <i class="fa-solid fa-trophy"></i>
+                <span> Results</span>
+            </a>
+
+            <a href="/admin/logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span> Logout</span>
+            </a>
+
+        <% } %>
+
+    </div>
+
+    <!-- ================= MAIN ================= -->
+    <div class="main">
+
+        <!-- ================= TOPBAR (SAME AS OTHER PAGE) ================= -->
+       <div class="topbar">
+            <div>
+                <h2>Student Management</h2>
+                <p class="sub">Manage all students</p>
+            </div>
+
+            <div class="top-actions">
+
+                <!-- SEARCH -->
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search students...">
+                </div>
+
+                <!-- NOTIFICATION -->
+                <div class="notification-wrapper">
+                    <div class="bell" onclick="toggleNotif(event)">
+                        <i class="fa-regular fa-bell"></i>
+                        <span id="notifCount">0</span>
+                    </div>
+
+                    <div id="notifDropdown" class="dropdown">
+                        <ul id="notifList"></ul>
+                    </div>
+                </div>
+
+                <!-- PROFILE -->
+                <div class="avatar-wrapper" onclick="toggleProfile(event)">
+                    <div class="avatar">
+                        <%= user?.name?.charAt(0) || 'U' %>
+                    </div>
+
+                    <div id="profileDropdown" class="profile-dropdown">
+                        <p><b><%= user?.name %></b></p>
+                        <p><%= user?.email %></p>
+                        <p><%= user?.role %></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TOP BAR -->
+
+        <!-- ================= CONTENT ================= -->
+        <div class="content">
+
+            <!-- SELECT EXAM CARD -->
+            <div class="card">
+
+                <h3>Select Exam</h3>
+
+                <select id="examSelect">
+                    <option value="">Select Exam</option>
+                    <% exams.forEach(e => { %>
+                        <option value="<%= e._id %>">
+                            <%= e.name %> - <%= e.type %>
+                        </option>
+                    <% }) %>
+                </select>
+
+                <button onclick="loadMarks()" class="primary-btn">
+                    Load Students
+                </button>
+
+            </div>
+
+            <!-- MARK ENTRY CARD -->
+            <div class="card">
+
+                <h3>Enter Marks</h3>
+
+                <form id="marksForm">
+
+                    <div id="marksContainer"></div>
+
+                    <button type="submit" class="primary-btn">
+                        Save Marks
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= NO FUNCTION CHANGE SCRIPT ================= -->
+<script>
+
+let selectedExam = null;
+let examSubjects = [];
+
+async function loadMarks() {
+
+    selectedExam = document.getElementById("examSelect").value;
+
+    if (!selectedExam) return alert("Select exam first");
+
+    const res = await fetch(`/api/marks?exam=${selectedExam}`);
+    const data = await res.json();
+
+    const exam = data.exam;
+    const students = data.students;
+
+    examSubjects = exam.subjects;
+
+    const container = document.getElementById("marksContainer");
+    container.innerHTML = "";
+
+    if (students.length === 0) {
+        container.innerHTML = "<p>No students found</p>";
+        return;
+    }
+
+    students.forEach(s => {
+
+        let row = `
+            <div class="mark-box">
+
+                <div class="student-header">
+                    <h4>${s.name}</h4>
+                    <span class="class-badge">
+                        ${exam.classRoom?.name || "No Class"}
+                    </span>
+                </div>
+
+                <div class="subject-grid">
+        `;
+
+        examSubjects.forEach(sub => {
+            row += `
+                <div class="subject-item">
+                    <label>${sub.name}</label>
+                    <input type="number" name="marks_${s._id}_${sub._id}" required />
+                </div>
+            `;
+        });
+
+        row += `
+                </div>
+            </div>
+        `;
+
+        container.innerHTML += row;
+    });
+}
+
+document.getElementById("marksForm").addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    const formData = new FormData(e.target);
+
+    const res = await fetch(`/api/marks?exam=${selectedExam}`);
+    const data = await res.json();
+
+    const students = data.students;
+
+    for (let s of students) {
+
+        let subjectMarks = [];
+
+        examSubjects.forEach(sub => {
+            subjectMarks.push({
+                subject: sub._id,
+                marks: Number(formData.get(`marks_${s._id}_${sub._id}`)) || 0
+            });
+        });
+
+        await fetch("/api/marks", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                exam: selectedExam,
+                student: s._id,
+                classRoom: s.classRoom,
+                subjectMarks
+            })
+        });
+    }
+
+    alert("Marks Saved Successfully");
+});
+
+</script>
+
+<script>
+
+function toggleSidebar(){
+    document.getElementById("sidebar").classList.toggle("collapsed");
+}
+
+function toggleTheme(){
+    document.body.classList.toggle("light");
+}
+
+/* PROFILE */
+function toggleProfile(e){
+    e.stopPropagation();
+    let p = document.getElementById("profileDropdown");
+    if(!p) return;
+    p.style.display = p.style.display === "block" ? "none" : "block";
+}
+
+/* NOTIFICATION */
+function toggleNotif(e){
+    e.stopPropagation();
+    let n = document.getElementById("notifDropdown");
+    if(!n) return;
+
+    let open = n.style.display === "block";
+    n.style.display = open ? "none" : "block";
+
+    if(!open) loadNotifications();
+}
+
+document.addEventListener("click", ()=>{
+    let n = document.getElementById("notifDropdown");
+    let p = document.getElementById("profileDropdown");
+
+    if(n) n.style.display = "none";
+    if(p) p.style.display = "none";
+});
+
+/* SEARCH (SAFE SAME STYLE AS USER PAGE) */
+document.addEventListener("DOMContentLoaded", ()=>{
+
+    const input = document.getElementById("searchInput");
+
+    if(input){
+        input.addEventListener("input", function(){
+            const val = this.value.toLowerCase().trim();
+
+            document.querySelectorAll(".user-table tbody tr").forEach(row=>{
+                row.style.display =
+                    row.innerText.toLowerCase().includes(val)
+                    ? "" : "none";
+            });
+        });
+    }
+
+    loadNotifications();
+    setInterval(loadNotifications, 5000);
+});
+
+/* NOTIFICATIONS */
+async function loadNotifications(){
+    try{
+        const res = await fetch("/api/notifications", {
+            headers: { "x-user-role": "<%= user.role %>" }
+        });
+
+        const data = await res.json();
+
+        const list = document.getElementById("notifList");
+        const count = document.getElementById("notifCount");
+
+        if(!list || !count) return;
+
+        list.innerHTML = "";
+
+        let unread = 0;
+
+        (data.data || []).forEach(n=>{
+            if(!n.isRead) unread++;
+
+            const li = document.createElement("li");
+            li.innerHTML = `<b>${n.title}</b><br>${n.message}`;
+
+            li.onclick = async ()=>{
+                await fetch(`/api/notifications/${n._id}`, {method:"PATCH"});
+                loadNotifications();
+            };
+
+            list.appendChild(li);
+        });
+
+        count.innerText = unread;
+
+    }catch(err){
+        console.log(err);
+    }
+}
+
+</script>
+
+<script src="/js/global.js"></script>
+
+</body>
+</html>

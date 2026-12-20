@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fee Structure</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>IMS System</h2>
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/finance/dashboard">Finance Dashboard</a>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <h2>Fee Structure</h2>
+        <p>Create class fee setup</p>
+    </div>
+
+    <div class="form-box">
+
+        <form action="/api/finance/fee-structure" method="POST">
+
+            <label>Class Room</label>
+            <input type="text" name="classRoom" required>
+
+            <label>Academic Year</label>
+            <input type="text" name="academicYear" value="2025-2026" required>
+
+            <label>Tuition Fee</label>
+            <input type="number" name="tuitionFee" required>
+
+            <label>Exam Fee</label>
+            <input type="number" name="examFee" required>
+
+            <label>Transport Fee</label>
+            <input type="number" name="transportFee" required>
+
+            <button type="submit">Save Fee Structure</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

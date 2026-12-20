@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payments</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>IMS System</h2>
+    <a href="/admin/dashboard">Dashboard</a>
+    <a href="/admin/finance/dashboard">Finance Dashboard</a>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <h2>Payment Collection</h2>
+        <p>Collect student fees</p>
+    </div>
+
+    <div class="form-box">
+
+        <form action="/api/finance/pay" method="POST">
+
+            <label>Student ID</label>
+            <input type="text" name="studentId" required>
+
+            <label>Amount</label>
+            <input type="number" name="amount" required>
+
+            <label>Payment Mode</label>
+            <select name="paymentMode">
+                <option value="cash">Cash</option>
+                <option value="online">Online</option>
+            </select>
+
+            <label>Transaction ID</label>
+            <input type="text" name="transactionId">
+
+            <label>Received By</label>
+            <input type="text" name="receivedBy">
+
+            <button type="submit">Pay Fee</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

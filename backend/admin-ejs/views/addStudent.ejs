@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Add Student</title>
+
+    <link rel="stylesheet" href="/css/addstudent.css">
+    <link rel="stylesheet" href="/css/notification.css">
+    <link rel="stylesheet" href="/css/profile.css">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- ================= SIDEBAR ================= -->
+        <div class="sidebar" id="sidebar">
+
+            <div class="sidebar-top">
+                <div class="side-controls">
+
+                    <button class="icon-btn" onclick="toggleSidebar()">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <button class="icon-btn" onclick="toggleTheme()">
+                        <i class="fa-solid fa-circle-half-stroke"></i>
+                    </button>
+
+                </div>
+            </div>
+
+            <a href="/admin/dashboard"><i class="fa-solid fa-gauge"></i><span> Overview</span></a>
+
+            <% if(user && user.role==="admin" ) { %>
+
+                <a href="/admin/users"><i class="fa-solid fa-users"></i><span> Users</span></a>
+                <a href="/admin/students"><i class="fa-solid fa-graduation-cap"></i><span> Students</span></a>
+                <a href="/admin/teachers"><i class="fa-solid fa-chalkboard-user"></i><span> Teachers</span></a>
+
+                <a href="/admin/courses"><i class="fa-solid fa-book"></i><span> Courses</span></a>
+                <a href="/admin/subjects"><i class="fa-solid fa-book-open"></i><span> Subjects</span></a>
+                <a href="/admin/classes"><i class="fa-solid fa-school"></i><span> Classes</span></a>
+
+                <a href="/admin/attendance"><i class="fa-solid fa-calendar-check"></i><span> Attendance</span></a>
+
+                <a href="/admin/exams"><i class="fa-solid fa-file-lines"></i><span> Exams</span></a>
+                <a href="/admin/marks"><i class="fas fa-list-check"></i><span> Marks</span></a>
+                <a href="/admin/results"><i class="fa-solid fa-trophy"></i><span> Results</span></a>
+                <!-- <a href="/admin/finance"><i class="fa-solid fa-coins"></i><span> Finance</span></a> -->
+
+                <a href="/admin/logout"><i class="fa-solid fa-right-from-bracket"></i><span> Logout</span></a>
+
+                <% } %>
+
+        </div>
+
+        <!-- ================= MAIN ================= -->
+        <div class="main">
+
+            <!-- TOPBAR -->
+            <div class="topbar">
+
+                <div>
+                    <h2>Add Student</h2>
+                    <p class="sub">Enroll a new student into the system</p>
+                </div>
+
+                <div class="top-actions">
+
+                    <!-- SEARCH (optional) -->
+                    <div class="search-box">
+                        <input type="text" placeholder="Search...">
+                    </div>
+
+                    <!-- NOTIFICATION -->
+                    <div class="notification-wrapper">
+                        <div class="bell" onclick="toggleNotif(event)">
+                            <i class="fa-regular fa-bell"></i>
+                            <span id="notifCount">0</span>
+                        </div>
+
+                        <div id="notifDropdown" class="dropdown">
+                            <ul id="notifList"></ul>
+                        </div>
+                    </div>
+
+                    <!-- PROFILE -->
+                    <div class="avatar-wrapper" onclick="toggleProfile(event)">
+                        <div class="avatar">
+                            <%= user?.name?.charAt(0) || 'U' %>
+                        </div>
+
+                        <div id="profileDropdown" class="profile-dropdown">
+                            <p><b>
+                                    <%= user?.name %>
+                                </b></p>
+                            <p>
+                                <%= user?.email %>
+                            </p>
+                            <p>
+                                <%= user?.role %>
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ================= FORM CARD ================= -->
+            <div class="table-container" style="max-width:600px; margin:auto;">
+
+                <form action="/admin/add-student" method="POST">
+
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="text" name="phone">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Course</label>
+                        <select name="course" required>
+                            <% courses.forEach(c=> { %>
+                                <option value="<%= c._id %>">
+                                    <%= c.name %>
+                                </option>
+                                <% }) %>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Class</label>
+                        <select name="classRoom" required>
+                            <% classes.forEach(cl=> { %>
+                                <option value="<%= cl._id %>">
+                                    <%= cl.name %> - <%= cl.section %>
+                                </option>
+                                <% }) %>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Roll Number</label>
+                        <input type="text" name="rollNumber" required>
+                    </div>
+
+                    <button type="submit" class="add-btn" style="width:100%; margin-top:10px;">
+                        Create Student
+                    </button>
+
+                </form>
+
+                <div style="text-align:center; margin-top:15px;">
+                    <a href="/admin/students" style="color:var(--muted); text-decoration:none;">
+                        ← Back to Students
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= SCRIPT ================= -->
+    <script src="/js/global.js"></script>
+
+</body>
+
+</html>

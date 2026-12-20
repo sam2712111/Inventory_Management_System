@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IMS Register</title>
+    <link rel="stylesheet" href="/css/register.css">
+</head>
+
+<body>
+
+<div class="container">
+    <div class="auth-box">
+
+        <!-- LEFT FORM -->
+        <div class="form-container">
+
+            <h2>Create Account</h2>
+
+            <form action="/admin/register" method="POST">
+
+                <input type="text" name="name" placeholder="Enter Name" required />
+
+                <input type="email" name="email" placeholder="Enter Email" required />
+
+                <input type="password" name="password" placeholder="Enter Password" required />
+
+                <button type="submit" class="btn">Register</button>
+
+            </form>
+
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="panel">
+
+            <h2>Welcome Back!</h2>
+            <p>Already have an account? Login to continue</p>
+
+            <a href="/admin/login">
+                <button class="ghost">Login</button>
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
